@@ -191,3 +191,21 @@ add_action( 'admin_post_nopriv_fc_form', 'fc_proses_form' );
 add_action( 'admin_post_fc_form', 'fc_proses_form' );
 add_action( 'wp_ajax_nopriv_fc_form', 'fc_proses_form' );
 add_action( 'wp_ajax_fc_form', 'fc_proses_form' );
+
+
+/** Proses formulir kontak publik. */
+function fc_handle_contact_message() {
+ if ( ! isset($_POST['fc_contact_nonce']) || ! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['fc_contact_nonce'])), 'fc_contact_message') ) { wp_die('Permintaan tidak valid. Silakan kembali dan coba lagi.'); }
+ $name = isset($_POST['fc_name']) ? sanitize_text_field(wp_unslash($_POST['fc_name'])) : '';
+ $email = isset($_POST['fc_email']) ? sanitize_email(wp_unslash($_POST['fc_email'])) : '';
+ $phone = isset($_POST['fc_phone']) ? sanitize_text_field(wp_unslash($_POST['fc_phone'])) : '';
+ $subject = isset($_POST['fc_subject']) ? sanitize_text_field(wp_unslash($_POST['fc_subject'])) : 'Pesan dari halaman Kontak';
+ $message = isset($_POST['fc_message']) ? sanitize_textarea_field(wp_unslash($_POST['fc_message'])) : '';
+ if ( ! $name || ! is_email($email) || ! $message ) { wp_die('Mohon lengkapi nama, email yang valid, dan pesan.'); }
+ $to = fc_opt('fc_form_email', get_option('admin_email'));
+ $body = "Nama: {$name}\nEmail: {$email}\nTelepon: {$phone}\n\nPesan:\n{$message}";
+ wp_mail($to, '[Fresh Consultant] ' . $subject, $body, array('Reply-To: ' . $name . ' <' . $email . '>'));
+ wp_safe_redirect(add_query_arg('kontak','terkirim',home_url('/kontak/'))); exit;
+}
+add_action('admin_post_nopriv_fc_contact_message','fc_handle_contact_message');
+add_action('admin_post_fc_contact_message','fc_handle_contact_message');
