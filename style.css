@@ -1,0 +1,16 @@
+/*
+Theme Name: Fresh Consultant
+Theme URI: https://example.com/fresh-consultant
+Author: Joseph Scuard C.I.J
+Author URI: https://example.com
+Description: Tema WordPress custom untuk PT Fresh Galang Mandiri (Fresh Consultant): daftar pelatihan, detail pelatihan, dan formulir pendaftaran pelatihan bertahap.
+Version: 1.0.0
+Requires at least: 6.3
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: fresh-consultant
+Tags: custom-menu, featured-images, threaded-comments, translation-ready, one-column, two-columns
+*/
+
+/* Seluruh gaya tampilan ada di assets/css/main.css agar bisa di-cache dan dimuat terpisah. */
